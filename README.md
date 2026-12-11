@@ -17,6 +17,8 @@ The installer is unsigned, so SmartScreen may show "Windows protected your PC". 
 
 When the app is launched with `--hidden` (as the "Start with Windows" login item does), it starts in the tray.
 
+Windows shows its own desktop background before any app has started, so your old background can flash for a moment at sign-in. To avoid that, turn on **Settings → General → Match the Windows background**. It sets the Windows background of each monitor to a still of the wallpaper playing there, and updates it when you change wallpapers. It saves your original background first, and turning the setting off puts that background back (a picture you choose in Windows Settings while it is on becomes the one that is restored).
+
 ## What it does
 
 | Area | Details |
@@ -120,6 +122,7 @@ GLSL ES 3.0 (WebGL2) is used. `texture2D` and `gl_FragColor` are aliased, so mos
 - `thumbs\`: generated thumbnails.
 - `creations\`: shaders you wrote in Create.
 - `scenes\`: scenes you made, one folder each with `scene.json`, the images it uses, the painted masks and, for scenes with pictures sharper than Full HD, smaller copies of the images in `variants\`. Images you add are copied here, so moving the originals does not break a scene. Unsaved drafts older than a day are removed at startup.
+- `background\`: the stills used by **Match the Windows background**, a copy of your original background, and `state.json`. Emptied when the setting is turned off.
 - `logs\events.log`: why wallpapers paused, resumed or were re-attached (for example `Display 2: pause (An app is maximized) by Notepad (notepad.exe)`).
 
 **Settings → Data folder → Open** opens it. Your own videos and images stay where they are; the library only references them.
@@ -148,7 +151,8 @@ On first launch the app briefly shows a magenta test window behind the icons. It
 
 ```
 src/main/        Electron main process: desktop embedding (win32.js, desktop.js), wallpaper windows,
-                 library, playlists, performance policy, audio, mouse, tray, IPC
+                 library, playlists, performance policy, audio, mouse, tray, IPC, the Windows background
+                 (desktop-wallpaper.js, background.js)
 src/preload/     Bridges for the UI, the wallpaper pages and the audio capture page
 src/renderer/    ui/ (the app window), host/ (video/image/shader/scene renderer), audio/ (loopback FFT),
                  shared/shader-engine.js, shared/scene-engine.js (WebGL2 scene renderer)

@@ -188,6 +188,9 @@ function registerIpc(ctx) {
     settings.save();
     const s = settings.data;
     if (s.general.startWithWindows !== before.general.startWithWindows) applyLoginItem(s.general.startWithWindows);
+    if (s.general.matchWindowsBackground !== before.general.matchWindowsBackground && ctx.background) {
+      ctx.background.setEnabled(s.general.matchWindowsBackground).catch((err) => console.warn('[background]', err.message));
+    }
     if (s.layout !== before.layout) manager.sync();
     if (s.performance.fps !== before.performance.fps) manager.generalChanged();
     if (JSON.stringify(s.performance) !== JSON.stringify(before.performance)) { ctx.policy.last = ''; ctx.policy.tick(); }

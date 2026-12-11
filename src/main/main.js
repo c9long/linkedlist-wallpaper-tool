@@ -156,6 +156,8 @@ function boot() {
     ctx.audio.start();
     ctx.playlists.start(() => [...ctx.manager.slots.keys()], (keys) => ctx.manager.sync({ onlyKeys: keys }));
     ctx.thumbs.fillMissing();
+    ctx.background = new (require('./background').BackgroundMatcher)({ settings: ctx.settings, manager: ctx.manager, library: ctx.library });
+    ctx.background.start();
     applyLoginItem(ctx.settings.data.general.startWithWindows);
 
     // Locked and asleep are tracked separately: waking up while still on the lock screen keeps

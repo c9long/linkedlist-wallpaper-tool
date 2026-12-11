@@ -99,6 +99,7 @@
       row('Start with Windows', 'Launch quietly in the tray when you sign in.', U.toggle(s.general.startWithWindows, function (v) { set({ general: { startWithWindows: v } }); })),
       row('Start hidden', 'When launched at sign-in, don\'t open this window.', U.toggle(s.general.startHidden, function (v) { set({ general: { startHidden: v } }); })),
       row('Keep running when closed', 'Closing this window keeps wallpapers running from the tray. Turn off to quit instead.', U.toggle(s.general.closeToTray, function (v) { set({ general: { closeToTray: v } }); })),
+      row('Match the Windows background', 'Sets your Windows background to a still of each monitor\'s wallpaper, so your old background doesn\'t flash while this app starts. Turning this off puts your original background back.', U.toggle(s.general.matchWindowsBackground, function (v) { set({ general: { matchWindowsBackground: v } }); })),
     ]));
 
     wrap.appendChild(section('bolt', 'Performance', [

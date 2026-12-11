@@ -7,6 +7,7 @@ const DEFAULT_SETTINGS = {
     startWithWindows: false,
     startHidden: true,
     closeToTray: true,
+    matchWindowsBackground: false, // keep Windows' own background set to a still of the wallpapers
   },
   layout: 'per-monitor', // 'per-monitor' | 'span'
   // key (display id, '*' for every display, 'span') → { kind: 'item'|'playlist'|'none', id }
