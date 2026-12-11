@@ -1,0 +1,7 @@
+[
+  { "id": "plasma", "file": "plasma.glsl", "title": "Neon Plasma", "description": "Layered sine fields drifting through a soft neon palette.", "tags": ["Shader", "Abstract"] },
+  { "id": "horizon", "file": "horizon.glsl", "title": "Retro Horizon", "description": "A striped sun setting over an endless neon grid.", "tags": ["Shader", "Retro"] },
+  { "id": "rings", "file": "rings.glsl", "title": "Pulse Rings", "description": "Glowing rings that breathe with your system audio.", "tags": ["Shader", "Audio"] },
+  { "id": "clouds", "file": "clouds.glsl", "title": "Drifting Clouds", "description": "Slow procedural clouds across a bright sky.", "tags": ["Shader", "Nature"] },
+  { "id": "cells", "file": "cells.glsl", "title": "Glass Cells", "description": "Shifting stained-glass cells with a light that follows the mouse.", "tags": ["Shader", "Abstract", "Interactive"] }
+]

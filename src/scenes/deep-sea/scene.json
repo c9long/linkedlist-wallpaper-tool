@@ -1,0 +1,282 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Deep Sea",
+ "width": 1920,
+ "height": 1080,
+ "background": "0.0078 0.0392 0.0784",
+ "parallax": 1,
+ "vignette": 0.55,
+ "layers": [
+  {
+   "id": "uan3ru9v",
+   "type": "fill",
+   "name": "Water",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0588 0.4353 0.502",
+   "color2": "0.0078 0.0471 0.102",
+   "angle": 180,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "6htb70yq",
+   "type": "image",
+   "name": "Light rays",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "screen",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "xaetxje7",
+     "type": "sway",
+     "on": true,
+     "mask": null,
+     "strength": 30,
+     "speed": 0.1,
+     "angle": 0,
+     "variation": 1
+    },
+    {
+     "id": "d6u51gkn",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "opacity",
+     "amount": 0.35,
+     "speed": 0.1
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/ds-rays.png",
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "fa5i13cj",
+   "type": "image",
+   "name": "Far rocks",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [
+    {
+     "id": "kvrkijcc",
+     "type": "blur",
+     "on": true,
+     "mask": null,
+     "radius": 4
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/ds-rocks.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "kq9lbx3e",
+   "type": "image",
+   "name": "Jellyfish",
+   "visible": true,
+   "x": 1420,
+   "y": 430,
+   "scale": 0.3,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "screen",
+   "depth": 0.5,
+   "effects": [
+    {
+     "id": "zupsxze9",
+     "type": "sway",
+     "on": true,
+     "mask": null,
+     "strength": 12,
+     "speed": 0.5,
+     "angle": 0,
+     "variation": 5
+    },
+    {
+     "id": "6yex69h2",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.25,
+     "speed": 0.15
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 40,
+    "speed": 0.05
+   },
+   "src": "assets/ds-jelly.png",
+   "w": 800,
+   "h": 1280
+  },
+  {
+   "id": "l1kxgyuc",
+   "type": "image",
+   "name": "Small jellyfish",
+   "visible": true,
+   "x": 520,
+   "y": 300,
+   "scale": 0.18,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "screen",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "q7932r7u",
+     "type": "sway",
+     "on": true,
+     "mask": null,
+     "strength": 12,
+     "speed": 0.5,
+     "angle": 0,
+     "variation": 5
+    },
+    {
+     "id": "zxn66pb8",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.25,
+     "speed": 0.15
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 30,
+    "speed": 0.04
+   },
+   "src": "assets/ds-jelly.png",
+   "w": 800,
+   "h": 1280
+  },
+  {
+   "id": "5uf3u7lf",
+   "type": "image",
+   "name": "Seabed and kelp",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [
+    {
+     "id": "vcdfk31r",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/5uf3u7lf-vcdfk31r-580ie.png",
+     "strength": 28,
+     "speed": 0.25,
+     "angle": 0,
+     "variation": 3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/ds-seabed.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "3y9t2h9x",
+   "type": "particles",
+   "name": "Bubbles",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "normal",
+   "depth": 0.8,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "bubbles",
+   "count": 50,
+   "size": 24,
+   "speed": 1,
+   "wind": 0,
+   "color": "0.8 0.95 1",
+   "area": null
+  },
+  {
+   "id": "mm4i8wlw",
+   "type": "particles",
+   "name": "Plankton",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.4,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "dust",
+   "count": 220,
+   "size": 3,
+   "speed": 1,
+   "wind": 4,
+   "color": "0.749 0.9686 0.9333",
+   "area": null,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

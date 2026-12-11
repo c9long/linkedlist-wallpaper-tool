@@ -1,0 +1,305 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Winter Cabin",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.0314 0.0627 0.1569",
+ "parallax": 1,
+ "vignette": 0.35,
+ "layers": [
+  {
+   "id": "6diqcaim",
+   "type": "fill",
+   "name": "Night sky",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0235 0.0471 0.1333",
+   "color2": "0.1843 0.2667 0.451",
+   "angle": 180,
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "57bv15dk",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 1080,
+   "y": 1150,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 900,
+   "size": 8,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": {
+    "w": 2160,
+    "h": 2300
+   }
+  },
+  {
+   "id": "7cx6mefm",
+   "type": "fill",
+   "name": "Moon glow",
+   "visible": true,
+   "x": 1550,
+   "y": 650,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.5,
+   "blend": "add",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "0.7843 0.8471 1",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 1300,
+   "h": 1300
+  },
+  {
+   "id": "ays45rjj",
+   "type": "image",
+   "name": "Moon",
+   "visible": true,
+   "x": 1550,
+   "y": 650,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 10,
+    "speed": 0.04
+   },
+   "src": "assets/wc-moon.png",
+   "w": 340,
+   "h": 340
+  },
+  {
+   "id": "q81j68q",
+   "type": "image",
+   "name": "Chimney smoke",
+   "visible": true,
+   "x": 1300,
+   "y": 1590,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "z3iaml5j",
+     "type": "waves",
+     "on": true,
+     "mask": null,
+     "strength": 8,
+     "wavelength": 220,
+     "speed": 0.3,
+     "angle": 90
+    },
+    {
+     "id": "ig59tii9",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/q81j68q-ig59tii9-9v1vn.png",
+     "strength": 30,
+     "speed": 0.15,
+     "angle": 0,
+     "variation": 4
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/wc-smoke.png",
+   "w": 520,
+   "h": 1300
+  },
+  {
+   "id": "3bxouqld",
+   "type": "image",
+   "name": "Valley and cabin",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "1uvv9jw2",
+     "type": "pulse",
+     "on": true,
+     "mask": "masks/3bxouqld-1uvv9jw2-sfdep.png",
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.22,
+     "speed": 0.7
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/wc-land.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "bna6vuii",
+   "type": "fill",
+   "name": "Window glow",
+   "visible": true,
+   "x": 1080,
+   "y": 2800,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.35,
+   "blend": "add",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "3eqvy08z",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.25,
+     "speed": 0.7
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.7686 0.4157",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 1500,
+   "h": 700
+  },
+  {
+   "id": "jhv2dnvk",
+   "type": "particles",
+   "name": "Distant snow",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "normal",
+   "depth": 0.35,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "snow",
+   "count": 1400,
+   "size": 6,
+   "speed": 1.4,
+   "wind": 15,
+   "color": "1 1 1",
+   "area": null
+  },
+  {
+   "id": "3xvren0",
+   "type": "image",
+   "name": "Pines",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.75,
+   "effects": [
+    {
+     "id": "tqpx8wk",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/3xvren0-tqpx8wk-4b5fq.png",
+     "strength": 5,
+     "speed": 0.25,
+     "angle": 0,
+     "variation": 2
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/wc-pines.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "ivxrjwdy",
+   "type": "particles",
+   "name": "Snowfall",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "normal",
+   "depth": 0.95,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "snow",
+   "count": 300,
+   "size": 18,
+   "speed": 2.2,
+   "wind": 30,
+   "color": "1 1 1",
+   "area": null,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

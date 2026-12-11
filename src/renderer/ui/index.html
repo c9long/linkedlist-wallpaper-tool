@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src file: data: blob:; media-src file: data: blob:">
+  <title>Free Wallpaper Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand drag">
+        <div class="brand-logo"></div>
+        <div class="brand-text">
+          <div class="brand-name">Free Wallpaper</div>
+          <div class="brand-sub">Engine</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="now" id="now"></div>
+    </aside>
+    <main class="main">
+      <header class="topbar drag" id="topbar"></header>
+      <section class="content" id="content"></section>
+    </main>
+  </div>
+  <div class="drop-overlay" id="drop-overlay">
+    <div class="drop-card">
+      <div class="drop-icon"></div>
+      <div class="drop-title">Drop to add to your library</div>
+      <div class="drop-sub">Videos, images, web pages, shaders, or whole folders</div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+  <div id="layer"></div>
+
+  <script src="../shared/shader-engine.js"></script>
+  <script src="../shared/scene-engine.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/props-form.js"></script>
+  <script src="js/views/library.js"></script>
+  <script src="js/views/playlists.js"></script>
+  <script src="js/views/displays.js"></script>
+  <script src="js/views/shader-editor.js"></script>
+  <script src="js/views/scene-editor.js"></script>
+  <script src="js/views/create.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

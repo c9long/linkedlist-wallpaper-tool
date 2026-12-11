@@ -1,0 +1,62 @@
+{
+  "name": "free-wallpaper-engine",
+  "productName": "Free Wallpaper Engine",
+  "version": "1.4.0",
+  "description": "A personal animated wallpaper engine for Windows: video, image, web and shader wallpapers behind your desktop icons.",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Personal",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icons": "electron scripts/make-icons.js",
+    "check": "node scripts/check.js",
+    "dist": "electron-builder --win",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.personal.free-wallpaper-engine",
+    "productName": "Free Wallpaper Engine",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Free Wallpaper Engine",
+      "runAfterFinish": true
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}

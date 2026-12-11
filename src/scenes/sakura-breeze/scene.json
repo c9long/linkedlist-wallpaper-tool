@@ -1,0 +1,223 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Sakura Breeze",
+ "width": 1920,
+ "height": 1080,
+ "background": "0.9569 0.8392 0.8745",
+ "parallax": 1,
+ "vignette": 0.12,
+ "layers": [
+  {
+   "id": "8w4safwv",
+   "type": "fill",
+   "name": "Sky",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.5765 0.7647 0.949",
+   "color2": "1 0.8627 0.898",
+   "angle": 180,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "4hfltzqp",
+   "type": "fill",
+   "name": "Sun glow",
+   "visible": true,
+   "x": 1460,
+   "y": 300,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9451 0.8235",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 1300,
+   "h": 1300
+  },
+  {
+   "id": "x3il5vx6",
+   "type": "image",
+   "name": "Hills",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.25,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sk-hills.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "kz02nm33",
+   "type": "particles",
+   "name": "Pollen",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.4,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "dust",
+   "count": 90,
+   "size": 3,
+   "speed": 1,
+   "wind": 4,
+   "color": "1 0.9529 0.7843",
+   "area": null
+  },
+  {
+   "id": "a1pd47l6",
+   "type": "text",
+   "name": "Clock",
+   "visible": true,
+   "x": 1480,
+   "y": 790,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.45,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{time}",
+   "font": "Segoe UI Variable Display",
+   "size": 150,
+   "weight": 200,
+   "color": "1 1 1",
+   "shadow": 0.3,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 0,
+   "exposed": true
+  },
+  {
+   "id": "92vad8uw",
+   "type": "text",
+   "name": "Date",
+   "visible": true,
+   "x": 1480,
+   "y": 905,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.45,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{date}",
+   "font": "Segoe UI Variable Display",
+   "size": 38,
+   "weight": 400,
+   "color": "1 0.9412 0.9608",
+   "shadow": 0.3,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 0,
+   "exposed": true
+  },
+  {
+   "id": "zhcvgqha",
+   "type": "image",
+   "name": "Cherry branch",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.75,
+   "effects": [
+    {
+     "id": "vto2v2p1",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/zhcvgqha-vto2v2p1-gkoj0.png",
+     "strength": 14,
+     "speed": 0.3,
+     "angle": 0,
+     "variation": 2.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sk-branch.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "ue5s442n",
+   "type": "particles",
+   "name": "Petals",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.95,
+   "blend": "normal",
+   "depth": 0.95,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "petals",
+   "count": 110,
+   "size": 16,
+   "speed": 1,
+   "wind": 45,
+   "color": "1 0.72 0.82",
+   "area": null
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

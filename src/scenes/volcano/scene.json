@@ -1,0 +1,272 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Volcano",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.0275 0.0157 0.0392",
+ "parallax": 1,
+ "vignette": 0.4,
+ "layers": [
+  {
+   "id": "diocw59c",
+   "type": "fill",
+   "name": "Night sky",
+   "visible": true,
+   "x": 1080,
+   "y": 1300,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0275 0.0157 0.0431",
+   "color2": "0.3529 0.0902 0.051",
+   "angle": 180,
+   "w": 2160,
+   "h": 2600
+  },
+  {
+   "id": "d3mo5yr",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 1080,
+   "y": 650,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 350,
+   "size": 6,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": {
+    "w": 2160,
+    "h": 1300
+   }
+  },
+  {
+   "id": "tnpthm1b",
+   "type": "image",
+   "name": "Ash plume",
+   "visible": true,
+   "x": 1080,
+   "y": 940,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [
+    {
+     "id": "cj12j6f2",
+     "type": "waves",
+     "on": true,
+     "mask": null,
+     "strength": 18,
+     "wavelength": 520,
+     "speed": 0.1,
+     "angle": 90
+    },
+    {
+     "id": "tg25c6zs",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/vo-plume.png",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "id": "2y8czxhc",
+   "type": "fill",
+   "name": "Crater glow",
+   "visible": true,
+   "x": 1080,
+   "y": 1850,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.75,
+   "blend": "add",
+   "depth": 0.25,
+   "effects": [
+    {
+     "id": "uselxj6v",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.3,
+     "speed": 0.35
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.4784 0.1647",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "id": "4f9z9xol",
+   "type": "image",
+   "name": "Volcano",
+   "visible": true,
+   "x": 1080,
+   "y": 2740,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "s13hta4d",
+     "type": "pulse",
+     "on": true,
+     "mask": "masks/4f9z9xol-s13hta4d-95jvx.png",
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.3,
+     "speed": 0.25
+    },
+    {
+     "id": "nexbj286",
+     "type": "ripple",
+     "on": true,
+     "mask": "masks/4f9z9xol-nexbj286-bk8dn.png",
+     "strength": 3,
+     "scale": 30,
+     "speed": 0.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/vo-mountain.png",
+   "w": 2160,
+   "h": 2200
+  },
+  {
+   "id": "jx6k37gb",
+   "type": "particles",
+   "name": "Embers",
+   "visible": true,
+   "x": 1080,
+   "y": 1300,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "add",
+   "depth": 0.3,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "embers",
+   "count": 280,
+   "size": 12,
+   "speed": 1.1,
+   "wind": 30,
+   "color": "1 0.55 0.2",
+   "area": {
+    "w": 1500,
+    "h": 1500
+   }
+  },
+  {
+   "id": "44k9ow81",
+   "type": "particles",
+   "name": "Falling ash",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "normal",
+   "depth": 0.5,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "snow",
+   "count": 600,
+   "size": 6,
+   "speed": 0.7,
+   "wind": -25,
+   "color": "0.5412 0.498 0.4784",
+   "area": null,
+   "exposed": true
+  },
+  {
+   "id": "zzznpbll",
+   "type": "image",
+   "name": "Foreground rocks",
+   "visible": true,
+   "x": 1080,
+   "y": 3290,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.8,
+   "effects": [
+    {
+     "id": "2dr9hnh",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.35,
+     "speed": 0.3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/vo-fore.png",
+   "w": 2160,
+   "h": 1100
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

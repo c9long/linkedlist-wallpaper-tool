@@ -1,0 +1,257 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Ringed Planet",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.0118 0.0078 0.0392",
+ "parallax": 1,
+ "vignette": 0.35,
+ "layers": [
+  {
+   "id": "dcli29ct",
+   "type": "fill",
+   "name": "Space",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0157 0.0118 0.0471",
+   "color2": "0.0863 0.0471 0.1882",
+   "angle": 180,
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "tg028c13",
+   "type": "image",
+   "name": "Nebula",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "screen",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "6148s8oe",
+     "type": "waves",
+     "on": true,
+     "mask": null,
+     "strength": 12,
+     "wavelength": 700,
+     "speed": 0.05,
+     "angle": 90
+    },
+    {
+     "id": "sbwpxfhx",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.05
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/rp-nebula.jpg",
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "id": "7uuu6ysb",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 1300,
+   "size": 7,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": null
+  },
+  {
+   "id": "yix6nzm9",
+   "type": "fill",
+   "name": "Planet glow",
+   "visible": true,
+   "x": 1150,
+   "y": 1500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.35,
+   "blend": "add",
+   "depth": 0.3,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "0.498 0.6118 1",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 1700,
+   "h": 1700
+  },
+  {
+   "id": "we2qwbb3",
+   "type": "image",
+   "name": "Planet",
+   "visible": true,
+   "x": 1150,
+   "y": 1500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 18,
+    "speed": 0.02
+   },
+   "src": "assets/rp-planet.png",
+   "w": 1900,
+   "h": 1900
+  },
+  {
+   "id": "gplkxozb",
+   "type": "image",
+   "name": "Moon",
+   "visible": true,
+   "x": 430,
+   "y": 2550,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.55,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 30,
+    "speed": 0.04
+   },
+   "src": "assets/rp-moon.png",
+   "w": 420,
+   "h": 420
+  },
+  {
+   "id": "r4gqqrr8",
+   "type": "particles",
+   "name": "Near stars",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.2,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 140,
+   "size": 14,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": null
+  },
+  {
+   "id": "wmjoplxc",
+   "type": "text",
+   "name": "Clock",
+   "visible": true,
+   "x": 1080,
+   "y": 3000,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{time}",
+   "font": "Segoe UI Variable Display",
+   "size": 340,
+   "weight": 200,
+   "color": "0.9255 0.9098 1",
+   "shadow": 0.25,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 4,
+   "exposed": true
+  },
+  {
+   "id": "qgs1pwa8",
+   "type": "text",
+   "name": "Date",
+   "visible": true,
+   "x": 1080,
+   "y": 3260,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{date}",
+   "font": "Segoe UI Variable Display",
+   "size": 84,
+   "weight": 400,
+   "color": "0.7882 0.7647 0.9373",
+   "shadow": 0.25,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 3,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Koi Pond",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.0275 0.1412 0.1373",
+ "parallax": 1,
+ "vignette": 0.45,
+ "layers": [
+  {
+   "id": "2ac2k4b1",
+   "type": "image",
+   "name": "Pond floor",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "7s62b8kb",
+     "type": "ripple",
+     "on": true,
+     "mask": null,
+     "strength": 6,
+     "scale": 70,
+     "speed": 0.45
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/kp-bed.jpg",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "6ywxat7b",
+   "type": "image",
+   "name": "Caustics",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 4,
+   "rotation": 0,
+   "opacity": 0.12,
+   "blend": "add",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "x0tlniep",
+     "type": "scroll",
+     "on": true,
+     "mask": null,
+     "speedX": 8,
+     "speedY": 12
+    },
+    {
+     "id": "5n0tcqes",
+     "type": "ripple",
+     "on": true,
+     "mask": null,
+     "strength": 8,
+     "scale": 90,
+     "speed": 0.4
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/kp-caustics.png",
+   "w": 540,
+   "h": 960
+  },
+  {
+   "id": "7ktlts86",
+   "type": "image",
+   "name": "Koi",
+   "visible": true,
+   "x": 1080,
+   "y": 1500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "b1n2v2f8",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/7ktlts86-b1n2v2f8-sji80.png",
+     "strength": 10,
+     "speed": 1,
+     "angle": 0,
+     "variation": 2
+    }
+   ],
+   "motion": {
+    "type": "rotate",
+    "speed": 7
+   },
+   "src": "assets/kp-koi.png",
+   "w": 2000,
+   "h": 2000
+  },
+  {
+   "id": "50n6cvjo",
+   "type": "image",
+   "name": "Koi (small)",
+   "visible": true,
+   "x": 760,
+   "y": 2950,
+   "scale": 0.6,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.35,
+   "effects": [
+    {
+     "id": "vpqy221o",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/50n6cvjo-vpqy221o-6k364.png",
+     "strength": 10,
+     "speed": 1,
+     "angle": 0,
+     "variation": 2
+    }
+   ],
+   "motion": {
+    "type": "rotate",
+    "speed": -9
+   },
+   "src": "assets/kp-koi.png",
+   "w": 2000,
+   "h": 2000,
+   "flip": true
+  },
+  {
+   "id": "tmq1q32e",
+   "type": "image",
+   "name": "Lily pads",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [
+    {
+     "id": "1cxrnecm",
+     "type": "sway",
+     "on": true,
+     "mask": null,
+     "strength": 3,
+     "speed": 0.15,
+     "angle": 0,
+     "variation": 1.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/kp-pads.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "qddz3n31",
+   "type": "particles",
+   "name": "Petals",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.95,
+   "blend": "normal",
+   "depth": 0.8,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "petals",
+   "count": 50,
+   "size": 24,
+   "speed": 0.45,
+   "wind": 18,
+   "color": "0.9647 0.7216 0.8",
+   "area": null,
+   "exposed": true
+  },
+  {
+   "id": "3ew9v0wy",
+   "type": "fill",
+   "name": "Sunlight",
+   "visible": true,
+   "x": 1700,
+   "y": 500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.12,
+   "blend": "add",
+   "depth": 0.2,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 1 1",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 2200,
+   "h": 2200
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

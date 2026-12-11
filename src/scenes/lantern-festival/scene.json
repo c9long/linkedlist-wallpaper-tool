@@ -1,0 +1,319 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Lantern Festival",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.0706 0.0471 0.1882",
+ "parallax": 1,
+ "vignette": 0.35,
+ "layers": [
+  {
+   "id": "ybcpc76s",
+   "type": "fill",
+   "name": "Dusk sky",
+   "visible": true,
+   "x": 1080,
+   "y": 1400,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0627 0.0431 0.1804",
+   "color2": "0.9098 0.5137 0.3333",
+   "angle": 180,
+   "w": 2160,
+   "h": 2800
+  },
+  {
+   "id": "64ksykt9",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 1080,
+   "y": 800,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.7,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 400,
+   "size": 7,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": {
+    "w": 2160,
+    "h": 1600
+   }
+  },
+  {
+   "id": "ucb6dbli",
+   "type": "fill",
+   "name": "Horizon glow",
+   "visible": true,
+   "x": 1080,
+   "y": 2650,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.5,
+   "blend": "add",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.6039 0.3529",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 3200,
+   "h": 1400
+  },
+  {
+   "id": "7blja7v0",
+   "type": "image",
+   "name": "Distant lanterns",
+   "visible": true,
+   "x": 1080,
+   "y": 1350,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.15,
+   "effects": [
+    {
+     "id": "j9ayfrlg",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.15,
+     "speed": 0.5
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 30,
+    "speed": 0.03
+   },
+   "src": "assets/lf-far.png",
+   "w": 1080,
+   "h": 1350
+  },
+  {
+   "id": "x58tpakx",
+   "type": "image",
+   "name": "River town",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "5l5yj1i7",
+     "type": "ripple",
+     "on": true,
+     "mask": "masks/x58tpakx-5l5yj1i7-t18ph.png",
+     "strength": 6,
+     "scale": 40,
+     "speed": 0.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/lf-land.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "qyzv2kkn",
+   "type": "particles",
+   "name": "Sparks",
+   "visible": true,
+   "x": 1080,
+   "y": 2400,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "add",
+   "depth": 0.5,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "embers",
+   "count": 90,
+   "size": 9,
+   "speed": 0.8,
+   "wind": 10,
+   "color": "1 0.55 0.2",
+   "area": {
+    "w": 2160,
+    "h": 1800
+   }
+  },
+  {
+   "id": "zlksbj64",
+   "type": "image",
+   "name": "Lantern",
+   "visible": true,
+   "x": 1450,
+   "y": 1800,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.7,
+   "effects": [
+    {
+     "id": "51azfe5b",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 50,
+    "speed": 0.05
+   },
+   "src": "assets/lf-lantern.png",
+   "w": 560,
+   "h": 640
+  },
+  {
+   "id": "sgm715lf",
+   "type": "image",
+   "name": "Lantern 2",
+   "visible": true,
+   "x": 560,
+   "y": 1150,
+   "scale": 0.62,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.5,
+   "effects": [
+    {
+     "id": "fvs5s6ny",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 36,
+    "speed": 0.07
+   },
+   "src": "assets/lf-lantern.png",
+   "w": 560,
+   "h": 640
+  },
+  {
+   "id": "a1ymfznl",
+   "type": "image",
+   "name": "Lantern 3",
+   "visible": true,
+   "x": 880,
+   "y": 1950,
+   "scale": 0.42,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.4,
+   "effects": [
+    {
+     "id": "nyxr4mfx",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 26,
+    "speed": 0.08
+   },
+   "src": "assets/lf-lantern.png",
+   "w": 560,
+   "h": 640
+  },
+  {
+   "id": "ilwf59r7",
+   "type": "image",
+   "name": "Lantern 4",
+   "visible": true,
+   "x": 1780,
+   "y": 700,
+   "scale": 0.38,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.35,
+   "effects": [
+    {
+     "id": "5sibun6s",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 30,
+    "speed": 0.06
+   },
+   "src": "assets/lf-lantern.png",
+   "w": 560,
+   "h": 640
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

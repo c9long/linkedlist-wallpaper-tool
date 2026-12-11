@@ -1,0 +1,47 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  cursor: default;
+  user-select: none;
+}
+
+#stage, .layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+canvas.media {
+  object-fit: fill;
+}
+
+/* Image motion effects (applied to .layer, the element itself carries mirror + filters). */
+.motion-zoom {
+  animation: fwe-zoom var(--motion-duration, 40s) ease-in-out infinite alternate;
+}
+
+.motion-pan {
+  animation: fwe-pan var(--motion-duration, 60s) ease-in-out infinite alternate;
+}
+
+@keyframes fwe-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.18); }
+}
+
+@keyframes fwe-pan {
+  from { transform: scale(1.22) translate(-6%, -2.5%); }
+  to { transform: scale(1.22) translate(6%, 2.5%); }
+}

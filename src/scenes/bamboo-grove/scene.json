@@ -1,0 +1,266 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Bamboo Grove",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.8118 0.8863 0.7529",
+ "parallax": 1,
+ "vignette": 0.25,
+ "layers": [
+  {
+   "id": "q9xm291p",
+   "type": "fill",
+   "name": "Morning light",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.9333 0.9647 0.8863",
+   "color2": "0.5255 0.6784 0.4549",
+   "angle": 180,
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "ht22iwfu",
+   "type": "image",
+   "name": "Far bamboo",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "om5efqk6",
+     "type": "blur",
+     "on": true,
+     "mask": null,
+     "radius": 3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bg-far.png",
+   "w": 1080,
+   "h": 1920
+  },
+  {
+   "id": "902enbx5",
+   "type": "fill",
+   "name": "Mist",
+   "visible": true,
+   "x": 1080,
+   "y": 2750,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "screen",
+   "depth": 0.15,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "0.8941 0.9412 0.8392",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 3400,
+   "h": 1500
+  },
+  {
+   "id": "x20q6ate",
+   "type": "image",
+   "name": "Bamboo",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.35,
+   "effects": [
+    {
+     "id": "ftvko24u",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/x20q6ate-ftvko24u-1cmc6.png",
+     "strength": 10,
+     "speed": 0.35,
+     "angle": 0,
+     "variation": 3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bg-mid.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "dmn4e5s1",
+   "type": "image",
+   "name": "Light rays",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 4,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "add",
+   "depth": 0.2,
+   "effects": [
+    {
+     "id": "sqv1ujqv",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "opacity",
+     "amount": 0.35,
+     "speed": 0.05
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bg-rays.png",
+   "w": 540,
+   "h": 960
+  },
+  {
+   "id": "nhl7joqm",
+   "type": "fill",
+   "name": "Sunlight",
+   "visible": true,
+   "x": 700,
+   "y": 500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.45,
+   "blend": "add",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9529 0.8118",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 2600,
+   "h": 2600
+  },
+  {
+   "id": "guwws1kh",
+   "type": "particles",
+   "name": "Pollen",
+   "visible": true,
+   "x": 1080,
+   "y": 1500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.4,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "dust",
+   "count": 260,
+   "size": 8,
+   "speed": 1,
+   "wind": 4,
+   "color": "1 0.9647 0.8157",
+   "area": {
+    "w": 2160,
+    "h": 2600
+   }
+  },
+  {
+   "id": "slbaiyd9",
+   "type": "image",
+   "name": "Near bamboo",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.8,
+   "effects": [
+    {
+     "id": "trwh0cjt",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/slbaiyd9-trwh0cjt-6ne7q.png",
+     "strength": 14,
+     "speed": 0.3,
+     "angle": 0,
+     "variation": 2.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bg-near.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "jn60zk2o",
+   "type": "particles",
+   "name": "Falling leaves",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.95,
+   "blend": "normal",
+   "depth": 0.95,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "petals",
+   "count": 40,
+   "size": 30,
+   "speed": 1.6,
+   "wind": 40,
+   "color": "0.498 0.6824 0.3529",
+   "area": null,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Balloon Valley",
+ "width": 2160,
+ "height": 3840,
+ "background": "1 0.8471 0.6784",
+ "parallax": 1,
+ "vignette": 0.15,
+ "layers": [
+  {
+   "id": "p574h3k5",
+   "type": "fill",
+   "name": "Dawn sky",
+   "visible": true,
+   "x": 1080,
+   "y": 1300,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.3098 0.5255 0.8",
+   "color2": "1 0.8471 0.6784",
+   "angle": 180,
+   "w": 2160,
+   "h": 2600
+  },
+  {
+   "id": "07hrsiu1",
+   "type": "fill",
+   "name": "Sun glow",
+   "visible": true,
+   "x": 1500,
+   "y": 2050,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.8,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9137 0.7529",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 2800,
+   "h": 2400
+  },
+  {
+   "id": "0dofyh9z",
+   "type": "fill",
+   "name": "Sun",
+   "visible": true,
+   "x": 1500,
+   "y": 2050,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9804 0.9412",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 420,
+   "h": 420
+  },
+  {
+   "id": "fv074fx8",
+   "type": "image",
+   "name": "Clouds",
+   "visible": true,
+   "x": 1080,
+   "y": 1300,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "vuzmcva8",
+     "type": "scroll",
+     "on": true,
+     "mask": null,
+     "speedX": 14,
+     "speedY": 0
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bv-clouds.png",
+   "w": 1080,
+   "h": 480
+  },
+  {
+   "id": "b67hzbf4",
+   "type": "image",
+   "name": "Valley",
+   "visible": true,
+   "x": 1080,
+   "y": 2840,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/bv-valley.png",
+   "w": 2160,
+   "h": 2000
+  },
+  {
+   "id": "9q4oak8a",
+   "type": "particles",
+   "name": "Morning haze",
+   "visible": true,
+   "x": 1080,
+   "y": 2700,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.35,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "dust",
+   "count": 120,
+   "size": 8,
+   "speed": 1,
+   "wind": 4,
+   "color": "1 0.9412 0.8",
+   "area": {
+    "w": 2160,
+    "h": 1600
+   }
+  },
+  {
+   "id": "hvlmdwi5",
+   "type": "image",
+   "name": "Far balloon",
+   "visible": true,
+   "x": 1250,
+   "y": 640,
+   "scale": 0.34,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 30,
+    "speed": 0.05
+   },
+   "src": "assets/bv-balloon-3.png",
+   "w": 620,
+   "h": 900
+  },
+  {
+   "id": "wk2zpzg9",
+   "type": "image",
+   "name": "Green balloon",
+   "visible": true,
+   "x": 1850,
+   "y": 880,
+   "scale": 0.24,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 18,
+    "speed": 0.07
+   },
+   "src": "assets/bv-balloon-3.png",
+   "w": 620,
+   "h": 900
+  },
+  {
+   "id": "autvg2q1",
+   "type": "image",
+   "name": "Small balloon",
+   "visible": true,
+   "x": 400,
+   "y": 2250,
+   "scale": 0.26,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.25,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 20,
+    "speed": 0.06
+   },
+   "src": "assets/bv-balloon-1.png",
+   "w": 620,
+   "h": 900,
+   "flip": true
+  },
+  {
+   "id": "yomolmzm",
+   "type": "image",
+   "name": "Blue balloon",
+   "visible": true,
+   "x": 1640,
+   "y": 1650,
+   "scale": 0.55,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.45,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 45,
+    "speed": 0.05
+   },
+   "src": "assets/bv-balloon-2.png",
+   "w": 620,
+   "h": 900
+  },
+  {
+   "id": "sprgnk17",
+   "type": "image",
+   "name": "Red balloon",
+   "visible": true,
+   "x": 680,
+   "y": 1100,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.7,
+   "effects": [],
+   "motion": {
+    "type": "float",
+    "amount": 70,
+    "speed": 0.04
+   },
+   "src": "assets/bv-balloon-1.png",
+   "w": 620,
+   "h": 900
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

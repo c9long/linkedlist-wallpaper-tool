@@ -1,0 +1,196 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Moonlit Lake",
+ "width": 1920,
+ "height": 1080,
+ "background": "0.0118 0.0157 0.0471",
+ "parallax": 1,
+ "vignette": 0.4,
+ "layers": [
+  {
+   "id": "8bsdeu9f",
+   "type": "fill",
+   "name": "Night sky",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0196 0.0314 0.1098",
+   "color2": "0.1686 0.1255 0.3137",
+   "angle": 180,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "1w826yms",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 960,
+   "y": 320,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 320,
+   "size": 5,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": {
+    "w": 1920,
+    "h": 640
+   }
+  },
+  {
+   "id": "zl2cefix",
+   "type": "image",
+   "name": "Moon",
+   "visible": true,
+   "x": 1380,
+   "y": 235,
+   "scale": 0.36,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.15,
+   "effects": [
+    {
+     "id": "diezx777",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.12,
+     "speed": 0.1
+    }
+   ],
+   "motion": {
+    "type": "float",
+    "amount": 8,
+    "speed": 0.05
+   },
+   "src": "assets/ml-moon.png",
+   "w": 1200,
+   "h": 1200
+  },
+  {
+   "id": "akcir9kz",
+   "type": "image",
+   "name": "Mountains and lake",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "7bghpmqx",
+     "type": "ripple",
+     "on": true,
+     "mask": "masks/akcir9kz-7bghpmqx-iqj6u.png",
+     "strength": 6,
+     "scale": 52,
+     "speed": 0.5
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/ml-landscape.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "i8ypy9kt",
+   "type": "image",
+   "name": "Pines",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.7,
+   "effects": [
+    {
+     "id": "sus9qrd9",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/i8ypy9kt-sus9qrd9-wk8a2.png",
+     "strength": 8,
+     "speed": 0.25,
+     "angle": 0,
+     "variation": 2
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/ml-pines.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "7g6t6gxb",
+   "type": "particles",
+   "name": "Fireflies",
+   "visible": true,
+   "x": 960,
+   "y": 905,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.9,
+   "blend": "add",
+   "depth": 0.9,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "fireflies",
+   "count": 40,
+   "size": 12,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 0.85 0.35",
+   "area": {
+    "w": 1700,
+    "h": 260
+   },
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

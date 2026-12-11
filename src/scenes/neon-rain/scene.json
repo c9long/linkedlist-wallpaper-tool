@@ -1,0 +1,252 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Neon Rain",
+ "width": 1920,
+ "height": 1080,
+ "background": "0.0196 0.0078 0.0471",
+ "parallax": 1,
+ "vignette": 0.5,
+ "layers": [
+  {
+   "id": "wbw76mbg",
+   "type": "fill",
+   "name": "Sky",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.0275 0.0118 0.102",
+   "color2": "0.2353 0.0627 0.3137",
+   "angle": 180,
+   "w": 1920,
+   "h": 1080
+  },
+  {
+   "id": "uk1pa0le",
+   "type": "image",
+   "name": "Far city",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [
+    {
+     "id": "a7091ww5",
+     "type": "blur",
+     "on": true,
+     "mask": null,
+     "radius": 3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/nr-far.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "bcg2b7r9",
+   "type": "text",
+   "name": "Clock glow",
+   "visible": true,
+   "x": 960,
+   "y": 380,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "k2zw58ru",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.18,
+     "speed": 0.6
+    },
+    {
+     "id": "sswo0jx8",
+     "type": "blur",
+     "on": true,
+     "mask": null,
+     "radius": 18
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{time}",
+   "font": "Bahnschrift",
+   "size": 190,
+   "weight": 300,
+   "color": "1 0.1843 0.6902",
+   "shadow": 0,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 6
+  },
+  {
+   "id": "gh45z3wf",
+   "type": "text",
+   "name": "Neon clock",
+   "visible": true,
+   "x": 960,
+   "y": 380,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "fskws6dt",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.18,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{time}",
+   "font": "Bahnschrift",
+   "size": 190,
+   "weight": 300,
+   "color": "1 0.4353 0.8157",
+   "shadow": 0,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 6
+  },
+  {
+   "id": "t1t64rw3",
+   "type": "image",
+   "name": "Buildings",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.45,
+   "effects": [
+    {
+     "id": "b5hg9mbh",
+     "type": "pulse",
+     "on": true,
+     "mask": "masks/t1t64rw3-b5hg9mbh-pmu8d.png",
+     "mode": "flicker",
+     "target": "brightness",
+     "amount": 0.55,
+     "speed": 1.2
+    },
+    {
+     "id": "3se40vyq",
+     "type": "pulse",
+     "on": true,
+     "mask": "masks/t1t64rw3-3se40vyq-pnx9j.png",
+     "mode": "smooth",
+     "target": "brightness",
+     "amount": 0.35,
+     "speed": 0.35
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/nr-near.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "gahpokca",
+   "type": "image",
+   "name": "Wet street",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 0.5,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [
+    {
+     "id": "vnsbr0yy",
+     "type": "ripple",
+     "on": true,
+     "mask": null,
+     "strength": 8,
+     "scale": 44,
+     "speed": 0.7
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/nr-street.png",
+   "w": 3840,
+   "h": 2160
+  },
+  {
+   "id": "owlw5jol",
+   "type": "particles",
+   "name": "Rain",
+   "visible": true,
+   "x": 960,
+   "y": 540,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.45,
+   "blend": "add",
+   "depth": 0.85,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "rain",
+   "count": 1300,
+   "size": 2.2,
+   "speed": 1,
+   "wind": -60,
+   "color": "0.75 0.82 0.95",
+   "area": null,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

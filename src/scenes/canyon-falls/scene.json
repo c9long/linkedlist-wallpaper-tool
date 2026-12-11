@@ -1,0 +1,205 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Canyon Falls",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.5255 0.7608 0.9255",
+ "parallax": 1,
+ "vignette": 0.3,
+ "layers": [
+  {
+   "id": "oo3oi8iu",
+   "type": "image",
+   "name": "Canyon",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [
+    {
+     "id": "2wzowl5u",
+     "type": "ripple",
+     "on": true,
+     "mask": "masks/oo3oi8iu-2wzowl5u-vori8.png",
+     "strength": 5,
+     "scale": 50,
+     "speed": 0.6
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/cf-back.jpg",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "9giy9ikq",
+   "type": "image",
+   "name": "Waterfall",
+   "visible": true,
+   "x": 1080,
+   "y": 2140,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.25,
+   "effects": [
+    {
+     "id": "qmrxxnja",
+     "type": "scroll",
+     "on": true,
+     "mask": null,
+     "speedX": 0,
+     "speedY": 260
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/cf-fall.png",
+   "w": 520,
+   "h": 1920
+  },
+  {
+   "id": "gs69322a",
+   "type": "image",
+   "name": "Spray",
+   "visible": true,
+   "x": 1080,
+   "y": 3070,
+   "scale": 1.2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [
+    {
+     "id": "v0fuoisk",
+     "type": "waves",
+     "on": true,
+     "mask": null,
+     "strength": 14,
+     "wavelength": 180,
+     "speed": 1.1,
+     "angle": 90
+    },
+    {
+     "id": "6tgyguln",
+     "type": "pulse",
+     "on": true,
+     "mask": null,
+     "mode": "smooth",
+     "target": "opacity",
+     "amount": 0.2,
+     "speed": 0.35
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/cf-foam.png",
+   "w": 1200,
+   "h": 640
+  },
+  {
+   "id": "pju3a73n",
+   "type": "particles",
+   "name": "Mist",
+   "visible": true,
+   "x": 1080,
+   "y": 3000,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.35,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "dust",
+   "count": 140,
+   "size": 26,
+   "speed": 1.5,
+   "wind": 4,
+   "color": "1 1 1",
+   "area": {
+    "w": 1600,
+    "h": 900
+   }
+  },
+  {
+   "id": "z1fnvqat",
+   "type": "image",
+   "name": "Canyon walls",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.6,
+   "effects": [
+    {
+     "id": "d4wgabo0",
+     "type": "sway",
+     "on": true,
+     "mask": "masks/z1fnvqat-d4wgabo0-f48vj.png",
+     "strength": 8,
+     "speed": 0.4,
+     "angle": 0,
+     "variation": 3
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/cf-walls.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "z0mcplz3",
+   "type": "fill",
+   "name": "Sunlight",
+   "visible": true,
+   "x": 1080,
+   "y": 500,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.5,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9451 0.8157",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 2400,
+   "h": 1800
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}

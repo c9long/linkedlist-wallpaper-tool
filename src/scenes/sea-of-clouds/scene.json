@@ -1,0 +1,293 @@
+{
+ "format": "fwe-scene",
+ "version": 1,
+ "title": "Sea of Clouds",
+ "width": 2160,
+ "height": 3840,
+ "background": "0.9647 0.6392 0.4863",
+ "parallax": 1,
+ "vignette": 0.25,
+ "layers": [
+  {
+   "id": "lbl39agt",
+   "type": "fill",
+   "name": "Dawn sky",
+   "visible": true,
+   "x": 1080,
+   "y": 1350,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "linear",
+   "color": "0.102 0.149 0.3373",
+   "color2": "0.9647 0.6392 0.4863",
+   "angle": 180,
+   "w": 2160,
+   "h": 2700
+  },
+  {
+   "id": "jh4h6lg9",
+   "type": "particles",
+   "name": "Stars",
+   "visible": true,
+   "x": 1080,
+   "y": 600,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.6,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "preset": "stars",
+   "count": 260,
+   "size": 6,
+   "speed": 1,
+   "wind": 0,
+   "color": "1 1 1",
+   "area": {
+    "w": 2160,
+    "h": 1200
+   }
+  },
+  {
+   "id": "9g7o14fd",
+   "type": "fill",
+   "name": "Sun glow",
+   "visible": true,
+   "x": 1500,
+   "y": 2150,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 0.7,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.8392 0.6275",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 3000,
+   "h": 2600
+  },
+  {
+   "id": "tljjvrqr",
+   "type": "fill",
+   "name": "Sun",
+   "visible": true,
+   "x": 1500,
+   "y": 2150,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "add",
+   "depth": 0.05,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "fill": "radial",
+   "color": "1 0.9647 0.8784",
+   "color2": "0 0 0",
+   "angle": 180,
+   "w": 380,
+   "h": 380
+  },
+  {
+   "id": "oanp0n48",
+   "type": "image",
+   "name": "Far peaks",
+   "visible": true,
+   "x": 1080,
+   "y": 2100,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.15,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sc-far.png",
+   "w": 2160,
+   "h": 900
+  },
+  {
+   "id": "wcjq4r44",
+   "type": "image",
+   "name": "Cloud sea",
+   "visible": true,
+   "x": 1080,
+   "y": 2420,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.2,
+   "effects": [
+    {
+     "id": "jtf12t2c",
+     "type": "scroll",
+     "on": true,
+     "mask": null,
+     "speedX": 16,
+     "speedY": 0
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sc-clouds-1.png",
+   "w": 1080,
+   "h": 420
+  },
+  {
+   "id": "uumnyiba",
+   "type": "image",
+   "name": "Mountains",
+   "visible": true,
+   "x": 1080,
+   "y": 1920,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.45,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sc-near.png",
+   "w": 2160,
+   "h": 3840
+  },
+  {
+   "id": "lvei7j8a",
+   "type": "image",
+   "name": "Birds",
+   "visible": true,
+   "x": 900,
+   "y": 1350,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.3,
+   "effects": [],
+   "motion": {
+    "type": "drift",
+    "speed": 40
+   },
+   "src": "assets/sc-birds.png",
+   "w": 760,
+   "h": 300
+  },
+  {
+   "id": "ec7ko5qv",
+   "type": "image",
+   "name": "Near clouds",
+   "visible": true,
+   "x": 1080,
+   "y": 3400,
+   "scale": 2,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.8,
+   "effects": [
+    {
+     "id": "s4rgeu7x",
+     "type": "scroll",
+     "on": true,
+     "mask": null,
+     "speedX": 34,
+     "speedY": 0
+    }
+   ],
+   "motion": {
+    "type": "none"
+   },
+   "src": "assets/sc-clouds-2.png",
+   "w": 1080,
+   "h": 520
+  },
+  {
+   "id": "u0gkoh33",
+   "type": "text",
+   "name": "Clock",
+   "visible": true,
+   "x": 1080,
+   "y": 820,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{time}",
+   "font": "Segoe UI Variable Display",
+   "size": 360,
+   "weight": 200,
+   "color": "1 1 1",
+   "shadow": 0.2,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 4,
+   "exposed": true
+  },
+  {
+   "id": "h19lwnwf",
+   "type": "text",
+   "name": "Date",
+   "visible": true,
+   "x": 1080,
+   "y": 1080,
+   "scale": 1,
+   "rotation": 0,
+   "opacity": 1,
+   "blend": "normal",
+   "depth": 0.1,
+   "effects": [],
+   "motion": {
+    "type": "none"
+   },
+   "text": "{date}",
+   "font": "Segoe UI Variable Display",
+   "size": 86,
+   "weight": 400,
+   "color": "0.9412 0.902 1",
+   "shadow": 0.2,
+   "align": "center",
+   "clock24": false,
+   "letterSpacing": 3,
+   "exposed": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "2K",
+   "dir": "variants/2k",
+   "scale": 0.6667
+  },
+  {
+   "name": "1080p",
+   "dir": "variants/1080p",
+   "scale": 0.5
+  }
+ ]
+}
