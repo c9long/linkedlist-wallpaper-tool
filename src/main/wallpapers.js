@@ -458,6 +458,7 @@ class WallpaperManager extends EventEmitter {
   get cfg() { return this.settings.data; }
 
   start() {
+    this.migrateDisplayKeys();
     this.detectDesktop(true);
     this.healthTimer = setInterval(() => this.health(), 3000);
     const onDisplays = () => {
@@ -481,21 +482,57 @@ class WallpaperManager extends EventEmitter {
 
   // ---------------------------------------------------------------- targets
 
+  /**
+   * The displays, each with a key that stays the same across restarts. Electron's display id is not stable on
+   * Windows (it can change at sign-in), so a display is known by its monitor's name, numbered from left to
+   * right when several share a name. Wallpaper choices and playlist positions are saved under this key.
+   */
   displays() {
-    return screen.getAllDisplays().map((d, i) => {
-      const rect = screen.dipToScreenRect(null, d.bounds);
-      return {
-        key: String(d.id),
-        id: d.id,
-        index: i,
-        label: d.label || `Display ${i + 1}`,
-        primary: d.id === screen.getPrimaryDisplay().id,
-        dip: d.bounds,
-        rect,
-        scaleFactor: d.scaleFactor,
-        rotation: d.rotation,
-      };
-    });
+    const primary = screen.getPrimaryDisplay().id;
+    const list = screen.getAllDisplays().map((d, i) => ({
+      key: '',
+      id: d.id,
+      index: i,
+      label: d.label || `Display ${i + 1}`,
+      name: (d.label || '').trim() || 'Display',
+      primary: d.id === primary,
+      dip: d.bounds,
+      rect: screen.dipToScreenRect(null, d.bounds),
+      scaleFactor: d.scaleFactor,
+      rotation: d.rotation,
+    }));
+    const total = {};
+    for (const d of list) total[d.name] = (total[d.name] || 0) + 1;
+    const seen = {};
+    for (const d of [...list].sort((a, b) => a.dip.x - b.dip.x || a.dip.y - b.dip.y)) {
+      seen[d.name] = (seen[d.name] || 0) + 1;
+      d.key = 'mon:' + d.name + (total[d.name] > 1 ? '#' + seen[d.name] : '');
+    }
+    return list;
+  }
+
+  /**
+   * Before 1.5.2, choices were saved under Electron's display id, which can change at sign-in. Move the ones
+   * saved for the displays' current ids to their lasting keys, and drop the other old ones: they can no
+   * longer be matched to a monitor.
+   */
+  migrateDisplayKeys() {
+    const legacy = /^\d+$/;
+    let changed = false;
+    for (const map of [this.cfg.assignments, this.cfg.playlistState]) {
+      if (!map || !Object.keys(map).some((k) => legacy.test(k))) continue;
+      for (const d of this.displays()) {
+        const old = String(d.id);
+        if (map[old] && !map[d.key]) map[d.key] = map[old];
+      }
+      for (const k of Object.keys(map)) if (legacy.test(k)) delete map[k];
+      changed = true;
+    }
+    if (changed) {
+      log.event('app', 'wallpaper choices are now saved per monitor name');
+      this.settings.save();
+    }
+    return changed;
   }
 
   targets() {
