@@ -523,17 +523,20 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    var mk = function (wrap, mip) {
+    var mk = function (wrapS, wrapT, mip) {
       var s = gl.createSampler();
       gl.samplerParameteri(s, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
       gl.samplerParameteri(s, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.samplerParameteri(s, gl.TEXTURE_WRAP_S, wrap);
-      gl.samplerParameteri(s, gl.TEXTURE_WRAP_T, wrap);
+      gl.samplerParameteri(s, gl.TEXTURE_WRAP_S, wrapS);
+      gl.samplerParameteri(s, gl.TEXTURE_WRAP_T, wrapT);
       return s;
     };
-    this.sClamp = mk(gl.CLAMP_TO_EDGE, true);
-    this.sRepeat = mk(gl.REPEAT, true);
-    this.sMask = mk(gl.CLAMP_TO_EDGE, false);
+    this.sClamp = mk(gl.CLAMP_TO_EDGE, gl.CLAMP_TO_EDGE, true);
+    this.sRepeat = mk(gl.REPEAT, gl.REPEAT, true);
+    // A layer scrolling one way wraps only that way, so its other edges do not bleed into each other.
+    this.sRepeatX = mk(gl.REPEAT, gl.CLAMP_TO_EDGE, true);
+    this.sRepeatY = mk(gl.CLAMP_TO_EDGE, gl.REPEAT, true);
+    this.sMask = mk(gl.CLAMP_TO_EDGE, gl.CLAMP_TO_EDGE, false);
     this.white = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, this.white);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
@@ -1184,8 +1187,15 @@
     gl.uniform2f(u.uTexRes, texW || size.w, texH || size.h);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    var scrolls = resolved.some(function (r) { return r.type === 'scroll'; });
-    gl.bindSampler(0, scrolls ? this.sRepeat : this.sClamp);
+    var wrapX = false;
+    var wrapY = false;
+    resolved.forEach(function (r) {
+      if (r.type !== 'scroll') return;
+      var a = effectUniforms(r.e)[0];
+      if (a[0]) wrapX = true;
+      if (a[1]) wrapY = true;
+    });
+    gl.bindSampler(0, wrapX && wrapY ? this.sRepeat : wrapX ? this.sRepeatX : wrapY ? this.sRepeatY : this.sClamp);
     gl.uniform1i(u.uTex, 0);
     var unit = 1;
     resolved.forEach(function (r, i) {
