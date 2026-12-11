@@ -1,6 +1,6 @@
-# Free Wallpaper Engine
+# LinkedList's Wallpaper Tool
 
-A personal animated-wallpaper app for Windows 10/11. It puts videos, images, web pages, GLSL shaders and layered scenes you make yourself **behind your desktop icons**. Everything is stored locally: there is no account, no Workshop and no network service.
+An animated-wallpaper app for Windows 10/11. It puts videos, images, web pages, GLSL shaders and layered scenes you make yourself **behind your desktop icons**. Everything is stored locally: there is no account, no Workshop and no network service.
 
 ## Run it
 
@@ -8,7 +8,7 @@ A personal animated-wallpaper app for Windows 10/11. It puts videos, images, web
 npm install                       # installs koffi (the Win32 bridge) and Electron's dev tools
 node node_modules/electron/install.js   # only if Electron's binary is missing (npm 11 skips install scripts)
 npm start                         # run from source
-npm run dist                      # build dist\Free Wallpaper Engine Setup 1.0.2.exe
+npm run dist                      # build dist\LinkedList's Wallpaper Tool Setup <version>.exe
 npm run dist:dir                  # unpacked build in dist\win-unpacked (no installer)
 npm run check                     # syntax-check all JS/JSON
 ```
@@ -115,7 +115,7 @@ GLSL ES 3.0 (WebGL2) is used. `texture2D` and `gl_FragColor` are aliased, so mos
 
 ## Where things are stored
 
-`%APPDATA%\Free Wallpaper Engine\`:
+`%APPDATA%\LinkedList's Wallpaper Tool\`:
 - `library.json`, `playlists.json`, `settings.json`: your data, saved atomically. A corrupt file is backed up and replaced with defaults.
 - `thumbs\`: generated thumbnails.
 - `creations\`: shaders you wrote in Create.
@@ -123,6 +123,8 @@ GLSL ES 3.0 (WebGL2) is used. `texture2D` and `gl_FragColor` are aliased, so mos
 - `logs\events.log`: why wallpapers paused, resumed or were re-attached (for example `Display 2: pause (An app is maximized) by Notepad (notepad.exe)`).
 
 **Settings → Data folder → Open** opens it. Your own videos and images stay where they are; the library only references them.
+
+Before 1.5.0 the app was called Free Wallpaper Engine and used `%APPDATA%\Free Wallpaper Engine\`. The first start of 1.5.0 copies your library, settings, playlists, scenes, shaders and thumbnails from there and turns off the old version's start-with-Windows entry. The old folder is left untouched, so you can delete it, and uninstall the old version, once everything is there.
 
 ## How it sits behind the icons
 
@@ -155,3 +157,7 @@ src/shaders/     Included shaders
 src/scenes/      Included scenes (index.json + one folder per scene, same format as an export)
 scripts/         make-icons.js, check.js
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

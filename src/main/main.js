@@ -37,7 +37,7 @@ function boot() {
   const { probe } = require('./probe');
   const log = require('./log');
 
-  app.setAppUserModelId('com.personal.free-wallpaper-engine');
+  app.setAppUserModelId('com.linkedlist.wallpaper-tool');
 
   const ctx = { dev: DEV, quitting: false, ui: null };
 
@@ -57,7 +57,7 @@ function boot() {
       minHeight: 640,
       show: false,
       paintWhenInitiallyHidden: true,
-      title: 'Free Wallpaper Engine',
+      title: "LinkedList's Wallpaper Tool",
       backgroundColor: '#0d0e12',
       icon: paths.assets('icon.png'),
       titleBarStyle: 'hidden',
@@ -106,14 +106,18 @@ function boot() {
     Menu.setApplicationMenu(null);
     nativeTheme.themeSource = 'dark';
 
+    let moved = null;
+    try { moved = require('./migrate').fromOldName(app); } catch (err) { console.warn('[migrate] failed', err.message); }
     const data = paths.data();
     log.init(data);
     log.event('app', `start v${app.getVersion()}${STARTED_HIDDEN ? ' (hidden)' : ''}`);
+    if (moved) log.event('app', `copied ${moved.copied.join(', ')} from the "${require('./migrate').OLD_NAME}" data folder`);
     ctx.settings = new JsonStore(path.join(data, 'settings.json'), DEFAULT_SETTINGS);
     ctx.libraryStore = new JsonStore(path.join(data, 'library.json'), { items: [], hiddenBuiltins: [] });
     ctx.playlistStore = new JsonStore(path.join(data, 'playlists.json'), { playlists: [] });
 
     ctx.library = new Library(ctx.libraryStore);
+    ctx.library.repairPaths();
     ctx.library.syncBuiltins();
     try {
       const removed = require('./scenes').cleanupDrafts(ctx.library.items.filter((i) => i.type === 'scene').map((i) => i.sceneId));

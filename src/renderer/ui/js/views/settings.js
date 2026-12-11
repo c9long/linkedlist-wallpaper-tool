@@ -156,7 +156,7 @@
     ]));
 
     wrap.appendChild(section('info', 'About', [
-      row('Free Wallpaper Engine ' + (info.version || ''), 'Electron ' + (info.electron || '') + ' · Chromium ' + (info.chrome || '') + ' · Windows ' + (info.os || ''), h('button', { class: 'btn danger', onClick: function () { App.call('app:quit'); } }, 'Quit app')),
+      row("LinkedList's Wallpaper Tool " + (info.version || ''), 'Electron ' + (info.electron || '') + ' · Chromium ' + (info.chrome || '') + ' · Windows ' + (info.os || ''), h('button', { class: 'btn danger', onClick: function () { App.call('app:quit'); } }, 'Quit app')),
     ]));
 
     pane.appendChild(wrap);

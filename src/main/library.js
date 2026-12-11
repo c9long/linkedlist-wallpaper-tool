@@ -73,6 +73,28 @@ class Library extends EventEmitter {
     return this.items.find((i) => i.id === id) || null;
   }
 
+  /**
+   * Scenes and shaders made in the app live in the data folder, and the library saves their full paths.
+   * If the data folder moved (it was renamed in 1.5.0), point them at the same files in the current one.
+   */
+  repairPaths() {
+    let changed = false;
+    for (const i of this.items) {
+      if (i.origin !== 'created' || typeof i.source !== 'string') continue;
+      let source = null;
+      try {
+        if (i.type === 'scene' && i.sceneId) source = path.join(scenes.dirOf(i.sceneId), 'scene.json');
+        else if (i.type === 'shader') source = path.join(paths.creations(), path.basename(i.source));
+      } catch { continue; }
+      if (!source || source === i.source || !fs.existsSync(source)) continue;
+      i.source = source;
+      if (i.type === 'scene') i.root = path.dirname(source);
+      changed = true;
+    }
+    if (changed) this.store.save();
+    return changed;
+  }
+
   changed(ids) {
     this.store.save();
     this.emit('changed', ids || null);

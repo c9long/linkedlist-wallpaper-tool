@@ -1,12 +1,12 @@
 {
-  "name": "free-wallpaper-engine",
-  "productName": "Free Wallpaper Engine",
-  "version": "1.4.0",
-  "description": "A personal animated wallpaper engine for Windows: video, image, web and shader wallpapers behind your desktop icons.",
+  "name": "linkedlist-wallpaper-tool",
+  "productName": "LinkedList's Wallpaper Tool",
+  "version": "1.5.0",
+  "description": "Animated wallpapers for Windows 10/11: video, image, web, shader and layered scene wallpapers behind your desktop icons.",
   "main": "src/main/main.js",
   "private": true,
   "license": "MIT",
-  "author": "Personal",
+  "author": "LinkedList",
   "scripts": {
     "start": "electron .",
     "dev": "electron . --dev",
@@ -23,8 +23,8 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "com.personal.free-wallpaper-engine",
-    "productName": "Free Wallpaper Engine",
+    "appId": "com.linkedlist.wallpaper-tool",
+    "productName": "LinkedList's Wallpaper Tool",
     "asar": false,
     "directories": {
       "output": "dist"
@@ -52,7 +52,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Free Wallpaper Engine",
+      "shortcutName": "LinkedList's Wallpaper Tool",
       "runAfterFinish": true
     },
     "electronLanguages": [

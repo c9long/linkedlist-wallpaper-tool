@@ -7,7 +7,7 @@ function createTray(ctx) {
   let icon = nativeImage.createFromPath(paths.assets('tray.png'));
   if (icon.isEmpty()) icon = nativeImage.createFromPath(paths.assets('icon.png')).resize({ width: 16, height: 16 });
   const tray = new Tray(icon);
-  tray.setToolTip('Free Wallpaper Engine');
+  tray.setToolTip("LinkedList's Wallpaper Tool");
 
   const hasPlaylist = () => [...manager.slots.keys()].some((k) => {
     const a = manager.assignmentFor(k);
@@ -15,7 +15,7 @@ function createTray(ctx) {
   });
 
   const build = () => Menu.buildFromTemplate([
-    { label: 'Open Free Wallpaper Engine', click: () => ctx.showUi() },
+    { label: "Open LinkedList's Wallpaper Tool", click: () => ctx.showUi() },
     { type: 'separator' },
     {
       label: 'Pause wallpapers',
@@ -51,7 +51,7 @@ function createTray(ctx) {
     if (tray.isDestroyed()) return;
     tray.setContextMenu(build());
     const paused = manager.userPaused;
-    tray.setToolTip('Free Wallpaper Engine' + (paused ? ' (paused)' : ''));
+    tray.setToolTip("LinkedList's Wallpaper Tool" + (paused ? ' (paused)' : ''));
   }
 
   tray.on('click', () => ctx.showUi());
