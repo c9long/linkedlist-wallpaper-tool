@@ -10,8 +10,11 @@ node node_modules/electron/install.js   # only if Electron's binary is missing (
 npm start                         # run from source
 npm run dist                      # build dist\LinkedList's Wallpaper Tool Setup <version>.exe
 npm run dist:dir                  # unpacked build in dist\win-unpacked (no installer)
+npm run update                    # build, then update the installed app in place (see below)
 npm run check                     # syntax-check all JS/JSON
 ```
+
+`npm run update` updates an installed copy in place. It quits the running app cleanly, copies the new build over the install folder, and changes the version shown in Installed apps, then starts the app again in the tray if it was running. Shortcuts, the startup entry and your data stay as they are. Install the first time with the installer from `npm run dist`; the installer itself updates by uninstalling and reinstalling. `"LinkedList's Wallpaper Tool.exe" --quit` asks a running copy to quit.
 
 The installer is unsigned, so SmartScreen may show "Windows protected your PC". Choose **More info → Run anyway**.
 

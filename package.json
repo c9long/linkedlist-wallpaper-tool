@@ -1,7 +1,7 @@
 {
   "name": "linkedlist-wallpaper-tool",
   "productName": "LinkedList's Wallpaper Tool",
-  "version": "1.5.7",
+  "version": "1.5.8",
   "description": "Animated wallpapers for Windows 10/11: video, image, web, shader and layered scene wallpapers behind your desktop icons.",
   "main": "src/main/main.js",
   "private": true,
@@ -13,7 +13,8 @@
     "icons": "electron scripts/make-icons.js",
     "check": "node scripts/check.js",
     "dist": "electron-builder --win",
-    "dist:dir": "electron-builder --win --dir"
+    "dist:dir": "electron-builder --win --dir",
+    "update": "electron-builder --win --dir && node scripts/update-installed.js"
   },
   "dependencies": {
     "koffi": "^3.5.0"
@@ -53,7 +54,8 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "LinkedList's Wallpaper Tool",
-      "runAfterFinish": true
+      "runAfterFinish": true,
+      "uninstallDisplayName": "${productName}"
     },
     "electronLanguages": [
       "en-US"

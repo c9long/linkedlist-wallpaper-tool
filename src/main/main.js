@@ -12,10 +12,12 @@ app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 const DEV = process.argv.includes('--dev');
 const STARTED_HIDDEN = process.argv.includes('--hidden');
+// `--quit` asks the running copy to quit cleanly (saving its data), e.g. before an update. It never starts the app.
+const QUIT_REQUEST = process.argv.includes('--quit');
 
 if (process.env.FWE_USER_DATA) app.setPath('userData', path.resolve(process.env.FWE_USER_DATA));
 
-if (!app.requestSingleInstanceLock()) {
+if (!app.requestSingleInstanceLock() || QUIT_REQUEST) {
   app.quit();
 } else {
   boot();
@@ -93,7 +95,12 @@ function boot() {
 
   ctx.showUi = showUi;
 
-  app.on('second-instance', () => showUi());
+  app.on('second-instance', (event, argv) => {
+    if (argv.includes('--quit')) {
+      log.event('app', 'quit requested by another copy (--quit)');
+      app.quit();
+    } else showUi();
+  });
   app.on('window-all-closed', () => { /* keep running in the tray */ });
 
   app.on('before-quit', () => {
