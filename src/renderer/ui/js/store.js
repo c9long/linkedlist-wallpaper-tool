@@ -69,10 +69,10 @@
       return out;
     },
 
-    /** Displays numbered left→right, top→bottom. */
+    /** Displays in Windows' order: the main display is 1, then the others as Windows numbers them. */
     displays: function () {
       var list = (App.S.status.displays || []).slice();
-      list.sort(function (a, b) { return a.rect.x - b.rect.x || a.rect.y - b.rect.y; });
+      list.sort(function (a, b) { return (a.num || 99) - (b.num || 99) || a.rect.x - b.rect.x || a.rect.y - b.rect.y; });
       return list.map(function (d, i) {
         return Object.assign({}, d, { num: i + 1, name: 'Display ' + (i + 1) });
       });

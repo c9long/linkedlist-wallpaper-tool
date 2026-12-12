@@ -493,7 +493,7 @@ class WallpaperManager extends EventEmitter {
       key: '',
       id: d.id,
       index: i,
-      label: d.label || `Display ${i + 1}`,
+      label: d.label || '', // "Display n" when Windows gives no name, set below
       name: (d.label || '').trim() || 'Display',
       primary: d.id === primary,
       dip: d.bounds,
@@ -508,6 +508,22 @@ class WallpaperManager extends EventEmitter {
       seen[d.name] = (seen[d.name] || 0) + 1;
       d.key = 'mon:' + d.name + (total[d.name] > 1 ? '#' + seen[d.name] : '');
     }
+    // Shown as "Display n": the main display is 1, the others follow in Windows' order (\\.\DISPLAYn).
+    // Only for showing: the keys above stay as they are, so saved choices are not affected.
+    const osNum = (d) => {
+      try {
+        return w.displayNumberAt(d.rect.x + d.rect.width / 2, d.rect.y + d.rect.height / 2) || Infinity;
+      } catch {
+        return Infinity;
+      }
+    };
+    for (const d of list) d.osNum = osNum(d);
+    [...list]
+      .sort((a, b) => b.primary - a.primary || a.osNum - b.osNum || a.dip.x - b.dip.x || a.dip.y - b.dip.y)
+      .forEach((d, i) => {
+        d.num = i + 1;
+        if (!d.label) d.label = `Display ${d.num}`;
+      });
     return list;
   }
 
@@ -810,7 +826,7 @@ class WallpaperManager extends EventEmitter {
     });
     return {
       slots,
-      displays: displays.map((d) => ({ key: d.key, label: d.label, primary: d.primary, rect: d.rect, dip: d.dip, scaleFactor: d.scaleFactor })),
+      displays: displays.map((d) => ({ key: d.key, num: d.num, label: d.label, primary: d.primary, rect: d.rect, dip: d.dip, scaleFactor: d.scaleFactor })),
       layout: this.cfg.layout,
       userPaused: this.userPaused,
       muted: !!this.cfg.audio.muted,

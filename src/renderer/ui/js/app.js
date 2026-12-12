@@ -44,9 +44,10 @@
     var box = document.getElementById('now');
     if (!S.settings) return;
     U.clear(box);
-    var slots = S.status.slots || [];
     var nums = {};
     App.displays().forEach(function (d) { nums[d.key] = d; });
+    var order = function (s) { return nums[s.key] ? nums[s.key].num : 0; };
+    var slots = (S.status.slots || []).slice().sort(function (a, b) { return order(a) - order(b); });
     var list = h('div', { class: 'now-list' });
     slots.forEach(function (s) {
       var it = s.itemId ? App.item(s.itemId) : null;

@@ -47,6 +47,8 @@ const fn = {
   GetAsyncKeyState: user32.func('int16_t __stdcall GetAsyncKeyState(int vkey)'),
   MonitorFromWindow: user32.func('intptr_t __stdcall MonitorFromWindow(HWND hwnd, uint32_t flags)'),
   GetMonitorInfoW: user32.func('bool __stdcall GetMonitorInfoW(intptr_t monitor, _Inout_ MONITORINFO *info)'),
+  GetMonitorInfoExW: user32.func('bool __stdcall GetMonitorInfoW(intptr_t monitor, _Inout_ uint8_t *info)'),
+  MonitorFromPoint: user32.func('intptr_t __stdcall MonitorFromPoint(POINT pt, uint32_t flags)'),
   GetWindowThreadProcessId: user32.func('uint32_t __stdcall GetWindowThreadProcessId(HWND hwnd, _Out_ uint32_t *pid)'),
   SystemParametersInfoW: user32.func('bool __stdcall SystemParametersInfoW(uint32_t action, uint32_t param, void *pv, uint32_t winIni)'),
   GetDpiForWindow: user32.func('uint32_t __stdcall GetDpiForWindow(HWND hwnd)'),
@@ -220,6 +222,21 @@ function monitorInfoForWindow(hwnd) {
   return { handle: Number(mon), monitor: info.rcMonitor, work: info.rcWork, primary: (info.dwFlags & 1) === 1 };
 }
 
+/**
+ * Windows' number for the monitor at a screen point (physical pixels): n from its device name \\.\DISPLAYn,
+ * or 0 if there is no monitor there.
+ */
+function displayNumberAt(x, y) {
+  const mon = fn.MonitorFromPoint({ x: Math.round(x), y: Math.round(y) }, C.MONITOR_DEFAULTTONULL);
+  if (!mon) return 0;
+  const info = Buffer.alloc(104); // MONITORINFOEXW: MONITORINFO (40 bytes) + szDevice[32] (UTF-16)
+  info.writeUInt32LE(104, 0);
+  if (!fn.GetMonitorInfoExW(mon, info)) return 0;
+  const device = info.toString('utf16le', 40, 104).split('\0')[0];
+  const m = /DISPLAY(\d+)$/i.exec(device);
+  return m ? Number(m[1]) : 0;
+}
+
 function cursorPos() {
   const pt = {};
   if (!fn.GetCursorPos(pt)) return null;
@@ -266,7 +283,7 @@ module.exports = {
   className, windowText, enumWindows, enumChildWindows, directChildren,
   windowRect, clientRect, screenToClient, clientToScreen,
   getStyle, getExStyle, setStyle, setExStyle,
-  isCloaked, processId, processName, monitorInfoForWindow, cursorPos, isKeyDown,
+  isCloaked, processId, processName, monitorInfoForWindow, displayNumberAt, cursorPos, isKeyDown,
   userNotificationState, sendMessageTimeout,
   getDesktopWallpaperPath, refreshDesktopWallpaper, hwndFromBuffer,
 };
