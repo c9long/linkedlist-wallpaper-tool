@@ -275,14 +275,16 @@ void main() {
   var paused = false;
   var rafId = 0;
   var fpsLimit = 0;
-  var nextFrameAt = 0;
+  var lastDrawAt = 0;
   var lastTime = 0;
 
   function frame(now) {
     rafId = requestAnimationFrame(frame);
     var fps = fpsLimit > 0 ? Math.min(fpsLimit, BG_MAX_FPS) : BG_MAX_FPS;
-    if (now < nextFrameAt - 1) return;
-    nextFrameAt = Math.max(nextFrameAt + 1000 / fps, now);
+    // Wait for the first refresh after a whole interval since the last frame drawn: frames stay evenly
+    // spaced (every 3rd refresh at 165 Hz for 60 fps). A fixed 60 fps schedule mixes 2- and 3-refresh frames and stutters.
+    if (lastDrawAt && now - lastDrawAt < 1000 / fps - 2) return;
+    lastDrawAt = now;
     var dt = lastTime ? (now - lastTime) / 1000 : 0;
     lastTime = now;
     if (dt > 0.25) dt = 0.25;
@@ -293,7 +295,7 @@ void main() {
   function startLoop() {
     if (rafId || !glReady) return;
     lastTime = 0;
-    nextFrameAt = 0;
+    lastDrawAt = 0;
     rafId = requestAnimationFrame(frame);
   }
 
@@ -328,7 +330,7 @@ void main() {
       if (props && props.fps !== undefined) {
         var f = Number(props.fps);
         fpsLimit = isFinite(f) && f > 0 ? f : 0;
-        nextFrameAt = 0;
+        lastDrawAt = 0;
       }
     },
     setPaused: function (isPaused) {
