@@ -145,6 +145,7 @@ On first launch the app briefly shows a magenta test window behind the icons. It
 - **A video will not play:** Chromium decodes H.264, VP8/VP9 and AV1. HEVC/H.265 works only with hardware support. Re-encode to H.264 or VP9.
 - **A web wallpaper shows a blank page:** open it in Library and check its file path. URL wallpapers need the site to allow being displayed (some sites block it).
 - **A wallpaper stays paused:** open `logs\events.log` in the data folder. Each pause names the window that caused it. A maximized or fullscreen window on that monitor pauses it on purpose; change the rules in Settings → Performance.
+- **The pointer and windows move at about 60 Hz on a FreeSync or G-Sync monitor:** a wallpaper that fills a monitor could make Windows run that monitor at the wallpaper's own frame rate, like a borderless game. Since 1.5.5 **Settings → Desktop integration → Steady refresh rate** (on by default) prevents this by having Windows composite wallpapers like ordinary windows. Games still use variable refresh. The setting takes effect after the app restarts.
 - **High GPU use:** lower the FPS cap in Settings, lower a shader's render scale, or set the "maximized/fullscreen" rules to **Stop**.
 
 ## Project layout

@@ -139,6 +139,10 @@
     var probeBtn = h('button', { class: 'btn', onClick: function () { runProbe(probeBtn); } }, 'Run test');
     wrap.appendChild(section('wrench', 'Desktop integration', [
       row('Embedding method', 'How wallpapers are placed behind the desktop icons. Automatic works for nearly everyone.', U.select(methodOptions, s.desktop.method, function (v) { set({ desktop: { method: v } }); })),
+      row('Steady refresh rate', 'On FreeSync and G-Sync monitors, stops wallpapers from pulling the desktop down to their own frame rate, so the pointer and windows stay at your monitor\'s full refresh rate. Games still use variable refresh. Takes effect after the app restarts.', U.toggle(s.desktop.steadyRefresh !== false, function (v) {
+        set({ desktop: { steadyRefresh: v } });
+        U.toast('Restart the app to apply this', 'Quit from the tray icon, then open the app again.', 'info');
+      })),
       row('Visibility test', 'Shell layout: ' + (desk.layout || 'unknown') + ' · active method: ' + ((methods[desk.method] || {}).label || desk.method || '—'), probeBtn),
       row('Re-attach wallpapers', 'Use this if wallpapers disappear (for example after Explorer restarts).', h('button', { class: 'btn', onClick: function () {
         App.call('desktop:reattach').then(function (ok) { if (ok) U.toast('Wallpapers re-attached', null, 'ok'); });

@@ -1,7 +1,7 @@
 {
   "name": "linkedlist-wallpaper-tool",
   "productName": "LinkedList's Wallpaper Tool",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Animated wallpapers for Windows 10/11: video, image, web, shader and layered scene wallpapers behind your desktop icons.",
   "main": "src/main/main.js",
   "private": true,
