@@ -35,7 +35,6 @@ const DEFAULT_SETTINGS = {
     method: 'auto', // auto | worker | progman | progman-layered | worker-layered
     verifiedMethod: null,
     probedLayout: null,
-    steadyRefresh: true, // keep variable refresh rate off the desktop (applied at startup, see main.js)
   },
   ui: {
     sort: 'added',

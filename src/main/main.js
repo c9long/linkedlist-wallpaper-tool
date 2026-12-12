@@ -15,20 +15,6 @@ const STARTED_HIDDEN = process.argv.includes('--hidden');
 
 if (process.env.FWE_USER_DATA) app.setPath('userData', path.resolve(process.env.FWE_USER_DATA));
 
-// Variable refresh rate (FreeSync, G-Sync): with DirectComposition, Windows lets a wallpaper that fills a monitor set that
-// monitor's refresh rate the way a borderless game does, so the pointer and every window move at the wallpaper's ~60 fps.
-// Without it, wallpapers are composited like ordinary windows and the desktop keeps the monitor's full refresh rate.
-// Chromium reads the switch only at startup, so the setting is read here, before the settings store exists.
-if (earlySetting((s) => s.desktop && s.desktop.steadyRefresh) !== false) app.commandLine.appendSwitch('disable-direct-composition');
-
-function earlySetting(pick) {
-  try {
-    return pick(JSON.parse(require('fs').readFileSync(path.join(app.getPath('userData'), 'settings.json'), 'utf8')));
-  } catch {
-    return undefined;
-  }
-}
-
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
