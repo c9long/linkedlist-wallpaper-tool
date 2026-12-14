@@ -149,6 +149,7 @@ On first launch the app briefly shows a magenta test window behind the icons. It
 - **A web wallpaper shows a blank page:** open it in Library and check its file path. URL wallpapers need the site to allow being displayed (some sites block it).
 - **A wallpaper stays paused:** open `logs\events.log` in the data folder. Each pause names the window that caused it. A maximized or fullscreen window on that monitor pauses it on purpose; change the rules in Settings → Performance.
 - **High GPU use:** lower the FPS cap in Settings, lower a shader's render scale, or set the "maximized/fullscreen" rules to **Stop**.
+- **An audio-reactive wallpaper stops reacting:** the system-audio capture restarts itself when its track ends, when your audio devices change, and after 15 s of pure silence (then less often while the silence lasts), so it should come back within seconds of sound playing. Restarts for a reason other than silence are listed in `logs\events.log` as `[audio] capture restarted`.
 - **A thin line at the bottom edge of a monitor:** each wallpaper stops one pixel short of the bottom on purpose. A window that covers a monitor exactly can make Windows treat it like a fullscreen game. After you play a game in fullscreen, a FreeSync or other variable refresh rate monitor would then follow the wallpaper's frame rate instead of its own, and the whole screen would stutter. The row usually sits under the taskbar, and with **Match the Windows background** it shows a still of the same wallpaper.
 
 ## Project layout

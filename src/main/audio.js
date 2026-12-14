@@ -6,6 +6,7 @@
 
 const { BrowserWindow, session, desktopCapturer, ipcMain } = require('electron');
 const paths = require('./paths');
+const log = require('./log');
 
 const PARTITION = 'fwe-audio';
 
@@ -38,9 +39,15 @@ class AudioService {
     });
     ipcMain.on('audio:status', (e, status) => {
       if (!this.win || e.sender !== this.win.webContents) return;
-      this.error = status && status.error ? status.error : null;
+      const error = status && status.error ? status.error : null;
+      if (error && error !== this.error) {
+        console.warn('[audio] capture error:', error);
+        log.event('audio', `capture failed, retrying: ${error}`);
+      }
+      this.error = error;
       this.running = !!(status && status.running);
-      if (this.error) console.warn('[audio] capture error:', this.error);
+      // The capture page restarts itself when its capture dies; routine restarts during silence come marked quiet.
+      if (status && status.restart && !status.quiet) log.event('audio', `capture restarted: ${status.restart}`);
     });
 
     this.manager.on('audio-subscribers', () => this.update());
