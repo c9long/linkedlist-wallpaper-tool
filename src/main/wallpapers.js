@@ -251,7 +251,8 @@ class WallpaperView {
     if (this.att) desktop.show(this.att);
     else {
       const r = this.target.rect;
-      w.fn.SetWindowPos(this.hwnd, w.C.HWND_BOTTOM, r.x, r.y, r.width, r.height, w.C.SWP_NOACTIVATE | w.C.SWP_SHOWWINDOW);
+      const size = desktop.windowSize(r);
+      w.fn.SetWindowPos(this.hwnd, w.C.HWND_BOTTOM, r.x, r.y, size.width, size.height, w.C.SWP_NOACTIVATE | w.C.SWP_SHOWWINDOW);
     }
   }
 

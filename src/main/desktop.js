@@ -122,10 +122,28 @@ function attach(hwnd, rect, desk, method) {
   return att;
 }
 
+/**
+ * The size a wallpaper window really gets: one pixel short of the bottom of its screen rect.
+ *
+ * A window that covers a monitor exactly can be treated by Windows like a fullscreen game. After a
+ * fullscreen game has run, a variable refresh rate (FreeSync) monitor then takes its timing from the
+ * wallpaper's frames (about 50 a second, unevenly spaced) instead of its own clock, and everything on it
+ * stutters until the wallpaper stops. One pixel short, the wallpaper is an ordinary window and the monitor
+ * keeps its full refresh rate (measured: 95/s uneven → 165/s steady on a 165 Hz monitor, nothing else
+ * changed). The row left over shows the Windows background: usually under the taskbar, and with "Match the
+ * Windows background" a still of the same wallpaper. Keep the rect itself whole: the policy, the mouse
+ * and the matcher work with the monitor's area, not the window's.
+ */
+const EDGE_GAP = 1;
+function windowSize(rect) {
+  return { width: rect.width, height: Math.max(1, rect.height - EDGE_GAP) };
+}
+
 /** Move/resize an attached window to its screen rect (converted to parent client coordinates). */
 function position(att, flags = 0) {
   const { x, y } = w.screenToClient(att.parent, att.rect.x, att.rect.y);
-  return fn.SetWindowPos(att.hwnd, att.insertAfter, x, y, att.rect.width, att.rect.height,
+  const size = windowSize(att.rect);
+  return fn.SetWindowPos(att.hwnd, att.insertAfter, x, y, size.width, size.height,
     C.SWP_NOACTIVATE | C.SWP_FRAMECHANGED | C.SWP_NOOWNERZORDER | flags);
 }
 
@@ -197,5 +215,5 @@ function diagnose() {
 
 module.exports = {
   METHODS, METHOD_ORDER, detect, defaultMethod, attach, position, show, isAttached, workerChanged,
-  refreshIconLayer, refreshWallpaper, diagnose, spawnWorker,
+  refreshIconLayer, refreshWallpaper, diagnose, spawnWorker, windowSize,
 };
